@@ -1,0 +1,2385 @@
+/* ==========================================================================
+   NearbyPro — style.css (mobile-first base styles)
+   --------------------------------------------------------------------------
+   Contents
+   1.  Design tokens (custom properties)
+   2.  Reset and base elements
+   3.  Utilities (screen-reader text, skip link, sample tags)
+   4.  Header, logo and navigation
+   5.  Buttons and links
+   6.  Layout: sections and headings
+   7.  Hero and search box (home)
+   8.  Category tiles
+   9.  Provider cards
+   10. How it works (steps)
+   11. Trust strip
+   12. Footer
+   13. Hidden SVG sprite
+   Breakpoints live in responsive.css.
+   All class names use the "np-" prefix (NearbyPro).
+   ========================================================================== */
+
+/* 1. Design tokens --------------------------------------------------------- */
+:root {
+    /* Palette: charcoal, coral and mint on warm white (contrast in README) */
+    --np-ink: #222B33;          /* charcoal: main text, dark sections        */
+    --np-ink-soft: #2E3943;     /* raised panels on charcoal                 */
+    --np-paper: #FFF8F1;        /* warm white page background                */
+    --np-white: #FFFFFF;        /* cards                                     */
+    --np-sand: #F6E9DC;         /* soft warm panels                          */
+    --np-coral: #FF6B57;        /* fills only (with charcoal text)           */
+    --np-coral-dark: #B0381F;   /* coral text and links on light backgrounds */
+    --np-coral-soft: #FF8F7E;   /* coral text on charcoal                    */
+    --np-mint: #8EE3C8;         /* accent fills; text on charcoal            */
+    --np-mint-dark: #16705A;    /* mint text on light backgrounds            */
+    --np-mint-soft: #E3F7F0;    /* pale mint panels                          */
+    --np-muted: #55606A;        /* secondary text                            */
+    --np-line: rgba(34, 43, 51, 0.12);
+
+    /* Type: system font stack only */
+    --np-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --np-font-round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Shape, depth and motion */
+    --np-radius-s: 0.5rem;
+    --np-radius: 1rem;
+    --np-radius-l: 1.75rem;
+    --np-pin-radius: 999px 999px 999px 0.4rem;   /* map-pin silhouette */
+    --np-shadow-s: 0 1px 2px rgba(34, 43, 51, 0.08), 0 2px 6px rgba(34, 43, 51, 0.06);
+    --np-shadow: 0 6px 18px rgba(34, 43, 51, 0.10), 0 2px 4px rgba(34, 43, 51, 0.06);
+    --np-shadow-l: 0 18px 40px rgba(34, 43, 51, 0.16);
+    --np-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --np-speed: 220ms;
+
+    --np-max: 72rem;            /* content width */
+    --np-gutter: 1.25rem;
+}
+
+/* 2. Reset and base ------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Focused fields, the confirmation panel and #anchors stop below the sticky header */
+    scroll-padding-top: 6rem;
+}
+
+body {
+    margin: 0;
+    background-color: var(--np-paper);
+    color: var(--np-ink);
+    font-family: var(--np-font);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden; /* safety net: never scroll sideways */
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 0.5em;
+    font-family: var(--np-font-round);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+h3 { font-size: 1.2rem; }
+
+p {
+    margin: 0 0 1em;
+}
+
+a {
+    color: var(--np-coral-dark);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
+}
+
+a:hover {
+    text-decoration-thickness: 0.16em;
+}
+
+ul,
+ol {
+    padding-left: 1.25rem;
+}
+
+/* Visible focus for every interactive element (keyboard users) */
+:focus-visible {
+    outline: 3px solid var(--np-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* [hidden] must win over component display rules (grid, flex) */
+[hidden] {
+    display: none !important;
+}
+
+/* <main> receives focus from the skip link; no outline box around the page */
+.np-main:focus {
+    outline: none;
+}
+
+/* 3. Utilities ------------------------------------------------------------ */
+.np-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip link: hidden off-screen until focused */
+.np-skip {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--np-radius-s);
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+    font-weight: 700;
+    transform: translateY(-200%);
+    transition: transform var(--np-speed) var(--np-ease);
+}
+
+.np-skip:focus {
+    transform: translateY(0);
+    outline-color: var(--np-mint);
+}
+
+/* "Sample" label used on every piece of fictional content */
+.np-sample-tag {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border: 1px dashed currentColor;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--np-mint-dark);
+}
+
+.np-wrap {
+    width: 100%;
+    max-width: var(--np-max);
+    margin: 0 auto;
+    padding: 0 var(--np-gutter);
+}
+
+/* 4. Header, logo and navigation ----------------------------------------- */
+.np-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(255, 248, 241, 0.94);
+    border-bottom: 1px solid var(--np-line);
+    box-shadow: var(--np-shadow-s);
+}
+
+.np-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: var(--np-max);
+    margin: 0 auto;
+    padding: 0.65rem var(--np-gutter);
+}
+
+.np-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--np-ink);
+    font-family: var(--np-font-round);
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.np-brand__logo {
+    width: 2rem;
+    height: 2.4rem;
+    transition: transform var(--np-speed) var(--np-ease);
+}
+
+.np-brand:hover .np-brand__logo {
+    transform: translateY(-3px) rotate(-6deg);
+}
+
+.np-brand__accent {
+    color: var(--np-coral-dark);
+}
+
+/* Hamburger button (shown on small screens once JS is running) */
+.np-menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border: 2px solid var(--np-ink);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--np-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.np-menu-toggle__bars,
+.np-menu-toggle__bars::before,
+.np-menu-toggle__bars::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+    transition: transform var(--np-speed) var(--np-ease), opacity var(--np-speed) var(--np-ease);
+}
+
+.np-menu-toggle__bars {
+    position: relative;
+}
+
+.np-menu-toggle__bars::before,
+.np-menu-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.np-menu-toggle__bars::before { top: -6px; }
+.np-menu-toggle__bars::after  { top: 6px; }
+
+/* Bars morph into an X when the menu is open */
+.np-menu-toggle[aria-expanded="true"] .np-menu-toggle__bars {
+    background-color: transparent;
+}
+
+.np-menu-toggle[aria-expanded="true"] .np-menu-toggle__bars::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.np-menu-toggle[aria-expanded="true"] .np-menu-toggle__bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.np-js .np-menu-toggle {
+    display: inline-flex;
+}
+
+/* Navigation: visible by default (works without JS), collapsible with JS */
+.np-nav {
+    flex-basis: 100%;
+}
+
+.np-js .np-nav {
+    display: none;
+}
+
+.np-js .np-nav.is-open {
+    display: block;
+    animation: np-drop var(--np-speed) var(--np-ease);
+}
+
+@keyframes np-drop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.np-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.5rem 0 0.75rem;
+    list-style: none;
+}
+
+.np-nav__link {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--np-radius-s);
+    color: var(--np-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--np-speed) var(--np-ease), color var(--np-speed) var(--np-ease);
+}
+
+.np-nav__link:hover {
+    background-color: var(--np-sand);
+}
+
+/* Current page: pin dot plus underline (not colour alone) */
+.np-nav__link[aria-current="page"] {
+    background-color: var(--np-mint-soft);
+    box-shadow: inset 3px 0 0 var(--np-mint-dark);
+}
+
+/* Highlighted "Find a Provider" call to action */
+.np-nav__link--cta {
+    margin-top: 0.25rem;
+    background-color: var(--np-coral);
+    color: var(--np-ink);
+    text-align: center;
+    box-shadow: var(--np-shadow-s);
+}
+
+.np-nav__link--cta:hover {
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+}
+
+.np-nav__link--cta[aria-current="page"] {
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+    box-shadow: none;
+}
+
+/* 5. Buttons -------------------------------------------------------------- */
+.np-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--np-coral);
+    color: var(--np-ink);
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--np-shadow-s);
+    transition: transform var(--np-speed) var(--np-ease),
+                box-shadow var(--np-speed) var(--np-ease),
+                background-color var(--np-speed) var(--np-ease),
+                color var(--np-speed) var(--np-ease);
+}
+
+.np-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--np-shadow);
+}
+
+.np-btn:active {
+    transform: translateY(0);
+}
+
+.np-btn--dark {
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+}
+
+.np-btn__icon {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+/* Text link with an arrow that nudges on hover */
+.np-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+}
+
+.np-arrow-link::after {
+    content: "\2192";
+    transition: transform var(--np-speed) var(--np-ease);
+}
+
+.np-arrow-link:hover::after {
+    transform: translateX(4px);
+}
+
+/* 6. Layout: sections and headings --------------------------------------- */
+.np-section {
+    padding: 3.5rem 0;
+}
+
+.np-section--sand {
+    background-color: var(--np-sand);
+}
+
+.np-section__head {
+    max-width: 40rem;
+    margin-bottom: 2rem;
+}
+
+.np-section__lead {
+    color: var(--np-muted);
+    font-size: 1.075rem;
+}
+
+/* Small "eyebrow" above headings, with a map-pin bullet */
+.np-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+    color: var(--np-mint-dark);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.np-eyebrow::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50% 50% 50% 0;   /* tiny map pin */
+    background-color: var(--np-coral);
+    transform: rotate(-45deg);
+}
+
+/* 7. Hero and search box -------------------------------------------------- */
+.np-hero {
+    position: relative;
+    padding: 2.5rem 0 3.5rem;
+    overflow: hidden;
+    /* Street-map grid drawn with gradients, plus soft mint and coral glows */
+    background-color: var(--np-paper);
+    background-image:
+        radial-gradient(circle at 85% 15%, rgba(142, 227, 200, 0.55), transparent 40%),
+        radial-gradient(circle at 5% 90%, rgba(255, 107, 87, 0.18), transparent 35%),
+        linear-gradient(rgba(34, 43, 51, 0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(34, 43, 51, 0.05) 2px, transparent 2px),
+        linear-gradient(35deg, transparent 49%, rgba(34, 43, 51, 0.06) 49.5%, rgba(34, 43, 51, 0.06) 50.5%, transparent 51%);
+    background-size: auto, auto, 56px 56px, 56px 56px, 420px 420px;
+}
+
+.np-hero__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.np-hero__title {
+    margin-bottom: 0.15em;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+}
+
+.np-hero__tagline {
+    margin-bottom: 1rem;
+    color: var(--np-coral-dark);
+    font-family: var(--np-font-round);
+    font-size: clamp(1.25rem, 4vw, 1.7rem);
+    font-weight: 800;
+}
+
+.np-hero__intro {
+    max-width: 34rem;
+    color: var(--np-muted);
+    font-size: 1.1rem;
+}
+
+/* Search card */
+.np-search {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow-l);
+}
+
+.np-search__legend {
+    margin-bottom: 0.85rem;
+    font-weight: 800;
+}
+
+.np-search__fields {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.np-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.np-field__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.np-field__control {
+    position: relative;
+}
+
+.np-field__icon {
+    position: absolute;
+    top: 50%;
+    left: 0.85rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--np-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.np-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #8A949D;           /* 3.2:1 on white: meets non-text contrast */
+    border-radius: var(--np-radius);
+    background-color: var(--np-white);
+    color: var(--np-ink);
+    font: inherit;
+    transition: border-color var(--np-speed) var(--np-ease), box-shadow var(--np-speed) var(--np-ease);
+}
+
+/* Leave room for the icon when an input sits inside .np-field__control */
+.np-field__control .np-input {
+    padding-left: 2.6rem;
+}
+
+.np-input::placeholder {
+    color: var(--np-muted);
+    opacity: 1;
+}
+
+.np-input:focus {
+    border-color: var(--np-ink);
+    box-shadow: 0 0 0 4px rgba(142, 227, 200, 0.8);
+    outline: none;
+}
+
+.np-search__submit {
+    width: 100%;
+}
+
+.np-search__hint {
+    margin: 0.85rem 0 0;
+    color: var(--np-muted);
+    font-size: 0.9rem;
+}
+
+/* Popular quick links under the search */
+.np-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-chip {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--np-mint-soft);
+    color: var(--np-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--np-speed) var(--np-ease);
+}
+
+.np-chip:hover {
+    background-color: var(--np-mint);
+}
+
+/* Hero photo in a map-pin shaped frame, with floating sample "pins" */
+.np-hero__figure {
+    position: relative;
+    margin: 0;
+}
+
+.np-hero__frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 6px solid var(--np-white);
+    border-radius: var(--np-pin-radius);
+    overflow: hidden;
+    box-shadow: var(--np-shadow-l);
+}
+
+.np-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.np-hero__caption {
+    margin-top: 0.75rem;
+    color: var(--np-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.np-pin-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 15rem;
+    padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    animation: np-bob 5s ease-in-out infinite;
+}
+
+.np-pin-card--a {
+    top: 8%;
+    left: -0.25rem;
+}
+
+.np-pin-card--b {
+    right: -0.25rem;
+    bottom: 18%;
+    animation-delay: -2.5s;
+}
+
+.np-pin-card__dot {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-coral);
+    transform: rotate(-45deg);
+}
+
+.np-pin-card__dot svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--np-ink);
+    transform: rotate(45deg);
+}
+
+.np-pin-card--b .np-pin-card__dot {
+    background-color: var(--np-mint);
+}
+
+.np-pin-card strong {
+    display: block;
+}
+
+@keyframes np-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* 8. Category tiles ------------------------------------------------------- */
+.np-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-cat-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--np-line);
+    border-radius: var(--np-radius);
+    background-color: var(--np-white);
+    color: var(--np-ink);
+    text-decoration: none;
+    box-shadow: var(--np-shadow-s);
+    transition: transform var(--np-speed) var(--np-ease),
+                box-shadow var(--np-speed) var(--np-ease),
+                border-color var(--np-speed) var(--np-ease);
+}
+
+.np-cat-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--np-coral);
+    box-shadow: var(--np-shadow);
+}
+
+/* Icon sits inside a rotated map-pin badge */
+.np-cat-tile__pin {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-mint-soft);
+    transform: rotate(-45deg);
+    transition: background-color var(--np-speed) var(--np-ease);
+}
+
+.np-cat-tile:hover .np-cat-tile__pin {
+    background-color: var(--np-coral);
+}
+
+.np-cat-tile__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--np-ink);
+    transform: rotate(45deg);
+}
+
+.np-cat-tile__name {
+    font-family: var(--np-font-round);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.np-cat-tile__meta {
+    margin-top: auto;
+    color: var(--np-muted);
+    font-size: 0.85rem;
+}
+
+/* 9. Provider cards ------------------------------------------------------- */
+.np-card-row {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-provider {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow);
+    overflow: hidden;
+    transition: transform var(--np-speed) var(--np-ease), box-shadow var(--np-speed) var(--np-ease);
+}
+
+.np-provider:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--np-shadow-l);
+}
+
+.np-provider__media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    background-color: var(--np-sand);
+}
+
+.np-provider__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Category chip pinned to the photo */
+.np-provider__cat {
+    position: absolute;
+    left: 0.75rem;
+    bottom: -0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+    border-radius: 999px;
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: var(--np-shadow-s);
+}
+
+.np-provider__cat::before {
+    content: "";
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-mint);
+    transform: rotate(-45deg);
+}
+
+.np-provider__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.4rem;
+    padding: 1.5rem 1.15rem 1.15rem;
+}
+
+.np-provider__name {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.np-provider__suburb {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    color: var(--np-muted);
+    font-size: 0.9rem;
+}
+
+.np-provider__suburb svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--np-coral-dark);
+}
+
+.np-provider__desc {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 0.95rem;
+}
+
+.np-provider__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--np-line);
+}
+
+.np-provider__cta {
+    margin-top: 0.85rem;
+    align-self: flex-start;
+}
+
+.np-price {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.np-price strong {
+    font-size: 1.15rem;
+}
+
+/* Star rating: stars are decorative, a hidden sentence is read instead */
+.np-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.np-rating__stars {
+    color: var(--np-coral-dark);
+    letter-spacing: 0.05em;
+}
+
+.np-rating__count {
+    color: var(--np-muted);
+    font-weight: 400;
+}
+
+/* 10. How it works (steps) ----------------------------------------------- */
+.np-how {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+.np-steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: np-step;
+}
+
+.np-step {
+    position: relative;
+    padding: 1.15rem 1.15rem 1.15rem 4.5rem;
+    border-radius: var(--np-radius);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow-s);
+    counter-increment: np-step;
+}
+
+/* Numbered map pin generated from the CSS counter */
+.np-step::before {
+    content: counter(np-step);   /* pin with its point at bottom-left */
+    position: absolute;
+    top: 1.1rem;
+    left: 1.1rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg, var(--np-coral), #FF9A6B);
+    color: var(--np-ink);
+    font-family: var(--np-font-round);
+    font-weight: 900;
+}
+
+.np-step__title {
+    margin-bottom: 0.25rem;
+}
+
+.np-step p {
+    margin: 0;
+    color: var(--np-muted);
+}
+
+.np-how__figure {
+    margin: 0;
+}
+
+.np-how__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--np-radius-l);
+    object-fit: cover;
+    box-shadow: var(--np-shadow);
+}
+
+.np-how__figure figcaption {
+    margin-top: 0.6rem;
+    color: var(--np-muted);
+    font-size: 0.9rem;
+}
+
+/* 11. Trust strip --------------------------------------------------------- */
+.np-trust {
+    padding: 2.5rem 0;
+    background: linear-gradient(120deg, var(--np-ink) 0%, var(--np-ink-soft) 100%);
+    color: var(--np-paper);
+}
+
+.np-trust__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.np-trust__head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.np-trust .np-sample-tag {
+    color: var(--np-mint);
+}
+
+.np-trust__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.np-trust__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 248, 241, 0.14);
+    border-radius: var(--np-radius);
+    background-color: rgba(255, 248, 241, 0.04);
+}
+
+.np-trust__item dt {
+    color: var(--np-paper);
+    font-size: 0.9rem;
+}
+
+.np-trust__item dd {
+    order: -1;
+    margin: 0;
+    color: var(--np-mint);
+    font-family: var(--np-font-round);
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.np-trust__note {
+    margin: 1.25rem 0 0;
+    color: var(--np-paper);
+    font-size: 0.85rem;
+    opacity: 0.85;   /* 0.85 opacity still gives > 9:1 on charcoal */
+}
+
+.np-trust a {
+    color: var(--np-mint);
+}
+
+/* 12. Footer -------------------------------------------------------------- */
+.np-footer {
+    padding: 3rem 0 1.5rem;
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+}
+
+.np-footer a {
+    color: var(--np-mint);
+}
+
+.np-footer :focus-visible {
+    outline-color: var(--np-mint);
+}
+
+.np-footer__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.np-footer .np-brand {
+    color: var(--np-paper);
+}
+
+.np-footer .np-brand__accent {
+    color: var(--np-coral-soft);
+}
+
+.np-footer__tagline {
+    margin: 0.75rem 0 0;
+    color: var(--np-paper);
+}
+
+.np-footer__title {
+    margin-bottom: 0.75rem;
+    color: var(--np-coral-soft);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.np-footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-footer__links li + li {
+    margin-top: 0.35rem;
+}
+
+.np-footer__links a {
+    text-decoration: none;
+}
+
+.np-footer__links a:hover {
+    text-decoration: underline;
+}
+
+.np-footer address {
+    font-style: normal;
+}
+
+.np-footer address p {
+    margin-bottom: 0.4rem;
+}
+
+.np-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 248, 241, 0.15);
+    font-size: 0.875rem;
+}
+
+.np-footer__base p {
+    margin: 0;
+}
+
+/* 13. Hidden SVG sprite (symbols reused with <use>) ---------------------- */
+.np-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* 14. Spacing helpers ----------------------------------------------------- */
+/* "See all" style links that follow a card row or step list */
+.np-more {
+    margin: 1.75rem 0 0;
+}
+
+/* ==========================================================================
+   STAGE 2 COMPONENTS
+   15. Page hero (inner pages)
+   16. Form controls shared by the directory and the contact form
+   17. Directory: filters, results bar, empty state, icon-only cards
+   18. Comparison table
+   19. "Checked for" multi-column list
+   20. How it works page: split steps, FAQ, video placeholder, join prototype
+   21. Reviews and tips
+   22. Gallery grid and lightbox
+   23. Contact page and service request form
+   ========================================================================== */
+
+/* 15. Page hero (inner pages) -------------------------------------------- */
+.np-page-hero {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--np-line);
+    background-color: var(--np-paper);
+    background-image:
+        radial-gradient(circle at 90% 0%, rgba(142, 227, 200, 0.5), transparent 45%),
+        linear-gradient(rgba(34, 43, 51, 0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(34, 43, 51, 0.05) 2px, transparent 2px);
+    background-size: auto, 56px 56px, 56px 56px;
+}
+
+.np-page-hero h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 900;
+}
+
+.np-page-hero__lead {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--np-muted);
+    font-size: 1.1rem;
+}
+
+/* Strip that states the page contains fictional sample data */
+.np-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--np-mint-dark);
+    border-radius: var(--np-radius-s);
+    background-color: var(--np-mint-soft);
+    font-size: 0.95rem;
+}
+
+.np-notice svg {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    color: var(--np-mint-dark);
+}
+
+.np-notice p {
+    margin: 0;
+}
+
+/* 16. Form controls ------------------------------------------------------- */
+select.np-input {
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+    /* Chevron drawn with two gradients (no image file needed) */
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--np-ink) 50%),
+        linear-gradient(135deg, var(--np-ink) 50%, transparent 50%);
+    background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%;
+    background-size: 0.4rem 0.4rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+textarea.np-input {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.np-field__hint {
+    margin: 0;
+    color: var(--np-muted);
+    font-size: 0.85rem;
+}
+
+/* 17. Directory ----------------------------------------------------------- */
+.np-filters {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow);
+}
+
+.np-filters__title {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.np-results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.75rem 0 1.25rem;
+}
+
+.np-results-count {
+    margin: 0;
+    font-weight: 700;
+}
+
+.np-reset {
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--np-ink);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--np-ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--np-speed) var(--np-ease), color var(--np-speed) var(--np-ease);
+}
+
+.np-reset:hover {
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+}
+
+/* Friendly "no results" message */
+.np-empty {
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed rgba(34, 43, 51, 0.25);
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    text-align: center;
+}
+
+.np-empty__pin {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-sand);
+    transform: rotate(-45deg);
+}
+
+.np-empty h3 {
+    margin-bottom: 0.4rem;
+}
+
+.np-empty p {
+    margin: 0 auto;
+    max-width: 30rem;
+    color: var(--np-muted);
+}
+
+/* Shown in place of the card grid until JavaScript runs */
+.np-js-note {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--np-radius);
+    background-color: var(--np-sand);
+}
+
+/* Provider without a photo: gradient panel with a big category icon */
+.np-provider__media--icon {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.55), transparent 40%),
+        linear-gradient(135deg, var(--np-mint-soft) 0%, var(--np-mint) 100%);
+}
+
+.np-provider__media--coral {
+    background:
+        radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.55), transparent 40%),
+        linear-gradient(135deg, #FFE3DC 0%, var(--np-coral) 100%);
+}
+
+.np-provider__big-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    color: var(--np-ink);
+    opacity: 0.85;
+}
+
+/* 18. Comparison table ---------------------------------------------------- */
+/* The table scrolls inside its own box on small screens, never the page */
+.np-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--np-radius);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow-s);
+}
+
+.np-table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.np-table caption {
+    padding: 1rem 1rem 0.75rem;
+    font-weight: 800;
+    text-align: left;
+}
+
+.np-table th,
+.np-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--np-line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.np-table thead th {
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.np-table tbody th {
+    font-weight: 700;
+}
+
+.np-table tbody tr:nth-child(even) {
+    background-color: rgba(246, 233, 220, 0.5);
+}
+
+.np-table tbody tr:hover {
+    background-color: var(--np-mint-soft);
+}
+
+.np-table__num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 19. "Checked for" multi-column list ------------------------------------ */
+.np-checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    column-gap: 2rem;
+    column-rule: 1px dashed rgba(34, 43, 51, 0.15);
+}
+
+.np-checklist li {
+    position: relative;
+    margin-bottom: 0.85rem;
+    padding-left: 2rem;
+    break-inside: avoid;
+}
+
+.np-checklist li::before {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-mint);
+}
+
+.np-checklist li::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0.42rem;
+    width: 0.35rem;
+    height: 0.6rem;
+    border: solid var(--np-ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.np-checklist strong {
+    display: block;
+}
+
+/* 20. How it works page --------------------------------------------------- */
+.np-split {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.np-split__col h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.np-badge-pill {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--np-mint);
+    color: var(--np-ink);
+    font-family: var(--np-font);
+    font-size: 0.8rem;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+.np-badge-pill--coral {
+    background-color: var(--np-coral);
+}
+
+/* Provider steps use mint pins instead of coral */
+.np-steps--mint .np-step::before {
+    background: linear-gradient(135deg, var(--np-mint), #C3F1E2);
+}
+
+/* FAQ built on <details>/<summary> */
+.np-faq {
+    max-width: 48rem;
+}
+
+.np-faq details {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--np-line);
+    border-radius: var(--np-radius);
+    background-color: var(--np-white);
+    transition: box-shadow var(--np-speed) var(--np-ease);
+}
+
+.np-faq details[open] {
+    box-shadow: var(--np-shadow);
+}
+
+.np-faq summary {
+    position: relative;
+    padding: 1rem 3rem 1rem 1.15rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.np-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Plus sign that turns into a cross when open */
+.np-faq summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--np-mint-soft);
+    font-size: 1.25rem;
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: transform var(--np-speed) var(--np-ease), background-color var(--np-speed) var(--np-ease);
+}
+
+.np-faq details[open] summary::after {
+    background-color: var(--np-coral);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.np-faq summary:focus-visible {
+    outline-offset: -3px;
+}
+
+.np-faq details p {
+    margin: 0;
+    padding: 0 1.15rem 1.15rem;
+    color: var(--np-muted);
+}
+
+/* Explainer video: rounded frame, keeps 16:9, never wider than its column */
+.np-video {
+    margin: 0;
+}
+
+.np-video__player {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-ink);
+    box-shadow: var(--np-shadow);
+}
+
+.np-video figcaption {
+    margin-top: 0.6rem;
+    color: var(--np-muted);
+    font-size: 0.9rem;
+}
+
+/* "Join as a provider" prototype panel */
+.np-join {
+    display: grid;
+    gap: 2rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--np-radius-l);
+    background: linear-gradient(140deg, var(--np-ink) 0%, var(--np-ink-soft) 100%);
+    color: var(--np-paper);
+    box-shadow: var(--np-shadow-l);
+}
+
+.np-join h2 {
+    color: var(--np-paper);
+}
+
+.np-join .np-eyebrow {
+    color: var(--np-mint);
+}
+
+.np-join .np-sample-tag {
+    color: var(--np-coral-soft);
+}
+
+.np-join__perks {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-join__perks li {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.np-join__perks svg {
+    flex: 0 0 auto;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+    color: var(--np-mint);
+}
+
+.np-join__plans {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-plan {
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 248, 241, 0.16);
+    border-radius: var(--np-radius);
+    background-color: rgba(255, 248, 241, 0.05);
+    transition: transform var(--np-speed) var(--np-ease), border-color var(--np-speed) var(--np-ease);
+}
+
+.np-plan:hover {
+    transform: translateY(-3px);
+    border-color: var(--np-mint);
+}
+
+.np-plan--featured {
+    border-color: var(--np-coral);
+    background-color: rgba(255, 107, 87, 0.1);
+}
+
+.np-plan h3 {
+    margin-bottom: 0.25rem;
+    color: var(--np-paper);
+}
+
+.np-plan__price {
+    margin: 0 0 0.5rem;
+    color: var(--np-mint);
+    font-family: var(--np-font-round);
+    font-size: 1.6rem;
+    font-weight: 900;
+}
+
+.np-plan__price small {
+    color: var(--np-paper);
+    font-family: var(--np-font);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.np-plan p:last-child {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.np-join__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* Prototype button: looks like a button but is visibly inactive */
+/* Dashed outline instead of opacity, so the text keeps full contrast */
+.np-btn[aria-disabled="true"] {
+    border: 2px dashed var(--np-coral-soft);
+    background-color: transparent;
+    color: var(--np-paper);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.np-btn[aria-disabled="true"]:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.np-join__note {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* 21. Reviews and tips ---------------------------------------------------- */
+.np-review-grid,
+.np-tips {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-review {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow);
+}
+
+/* Large decorative quote mark */
+.np-review::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.35rem;
+    right: 1rem;
+    color: var(--np-mint);
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.np-review__quote {
+    margin: 0;
+    font-size: 1.02rem;
+}
+
+.np-review__quote p {
+    margin: 0;
+}
+
+.np-review__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--np-line);
+}
+
+.np-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-coral);
+    color: var(--np-ink);
+    font-weight: 800;
+}
+
+.np-avatar--mint {
+    background-color: var(--np-mint);
+}
+
+.np-review__who {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.np-review__who strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.np-review__meta {
+    color: var(--np-muted);
+}
+
+.np-tip {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow-s);
+    overflow: hidden;
+    transition: transform var(--np-speed) var(--np-ease), box-shadow var(--np-speed) var(--np-ease);
+}
+
+.np-tip:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--np-shadow);
+}
+
+.np-tip__media {
+    margin: 0;
+}
+
+.np-tip__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.np-tip__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.np-tip__meta {
+    margin: 0 0 0.4rem;
+    color: var(--np-mint-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.np-tip__body h3 {
+    margin-bottom: 0.4rem;
+}
+
+.np-tip__body p {
+    color: var(--np-muted);
+}
+
+.np-tip__soon {
+    margin: auto 0 0;
+    color: var(--np-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* 22. Gallery grid and lightbox ------------------------------------------ */
+.np-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-thumb {
+    margin: 0;
+}
+
+.np-thumb__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--np-radius);
+    background-color: var(--np-sand);
+    cursor: zoom-in;
+    overflow: hidden;
+    box-shadow: var(--np-shadow-s);
+}
+
+.np-thumb__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 400ms var(--np-ease), opacity var(--np-speed) var(--np-ease);
+}
+
+/* Zoom badge that fades in on hover / focus */
+.np-thumb__btn::after {
+    content: "";
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-coral);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--np-speed) var(--np-ease), transform var(--np-speed) var(--np-ease);
+}
+
+.np-thumb__btn:hover .np-thumb__img,
+.np-thumb__btn:focus-visible .np-thumb__img {
+    transform: scale(1.06);
+}
+
+.np-thumb__btn:hover::after,
+.np-thumb__btn:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.np-thumb__btn:focus-visible {
+    outline: 3px solid var(--np-ink);
+    outline-offset: 3px;
+}
+
+.np-thumb figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.np-thumb figcaption::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-mint-dark);
+    transform: rotate(-45deg);
+}
+
+/* Lightbox: hidden with the [hidden] attribute until opened by gallery.js */
+.np-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.np-lightbox[hidden] {
+    display: none;
+}
+
+.np-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(20, 26, 31, 0.9);
+    opacity: 0;
+    transition: opacity 250ms var(--np-ease);
+}
+
+.np-lightbox__dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 68rem;
+    max-height: 100%;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 250ms var(--np-ease), transform 250ms var(--np-ease);
+    overflow: hidden;
+}
+
+/* Fade + scale in (switched off under prefers-reduced-motion) */
+.np-lightbox.is-open .np-lightbox__backdrop {
+    opacity: 1;
+}
+
+.np-lightbox.is-open .np-lightbox__dialog {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.np-lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+}
+
+.np-lightbox__img {
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    background-color: #161C21;
+}
+
+.np-lightbox__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1.25rem;
+}
+
+.np-lightbox__cat {
+    color: var(--np-mint);
+    font-weight: 800;
+}
+
+.np-lightbox__counter {
+    color: var(--np-paper);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.np-lightbox__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--np-paper);
+    color: var(--np-ink);
+    cursor: pointer;
+    box-shadow: var(--np-shadow);
+    transition: background-color var(--np-speed) var(--np-ease), transform var(--np-speed) var(--np-ease);
+}
+
+.np-lightbox__btn svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.np-lightbox__btn:hover {
+    background-color: var(--np-mint);
+    transform: scale(1.06);
+}
+
+.np-lightbox__btn:focus-visible {
+    outline: 3px solid var(--np-mint);
+    outline-offset: 3px;
+}
+
+.np-lightbox__close {
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+/* Vertically centred on the photo (the caption bar is about 3rem tall) */
+.np-lightbox__prev,
+.np-lightbox__next {
+    top: calc(50% - 2.9rem);
+}
+
+.np-lightbox__prev { left: 0.75rem; }
+.np-lightbox__next { right: 0.75rem; }
+
+/* Stops the page behind from scrolling while the lightbox is open */
+.np-scroll-lock {
+    overflow: hidden;
+}
+
+/* 23. Contact page and service request form ------------------------------ */
+.np-contact-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+}
+
+.np-info {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-ink);
+    color: var(--np-paper);
+}
+
+.np-info h2 {
+    font-size: 1.4rem;
+}
+
+.np-info a {
+    color: var(--np-mint);
+}
+
+.np-info :focus-visible {
+    outline-color: var(--np-mint);
+}
+
+.np-info__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-info__list li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 248, 241, 0.12);
+}
+
+.np-info__list svg {
+    flex: 0 0 auto;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.2rem;
+    color: var(--np-coral-soft);
+}
+
+.np-info__label {
+    display: block;
+    color: var(--np-coral-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.np-info address {
+    font-style: normal;
+}
+
+.np-hours {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.15rem 1rem;
+    margin: 0.2rem 0 0;
+}
+
+.np-hours dt,
+.np-hours dd {
+    margin: 0;
+}
+
+.np-social {
+    display: flex;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid rgba(142, 227, 200, 0.5);
+    border-radius: 50%;
+    color: var(--np-mint);
+    transition: background-color var(--np-speed) var(--np-ease), color var(--np-speed) var(--np-ease), transform var(--np-speed) var(--np-ease);
+}
+
+.np-social a:hover {
+    background-color: var(--np-mint);
+    color: var(--np-ink);
+    transform: translateY(-2px);
+}
+
+.np-social svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* The form card */
+.np-form {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--np-radius-l);
+    background-color: var(--np-white);
+    box-shadow: var(--np-shadow);
+}
+
+.np-form__intro {
+    margin-bottom: 1.25rem;
+}
+
+.np-form__grid {
+    display: grid;
+    gap: 1.15rem;
+}
+
+.np-req {
+    color: var(--np-coral-dark);
+    font-weight: 800;
+}
+
+.np-form__fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.np-form__fieldset legend {
+    margin-bottom: 0.4rem;
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Radio buttons styled as pill choices */
+.np-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.np-choice {
+    position: relative;
+}
+
+.np-choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.np-choice label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid #8A949D;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--np-speed) var(--np-ease), background-color var(--np-speed) var(--np-ease);
+}
+
+.np-choice label::before {
+    content: "";
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--np-ink);
+    border-radius: 50%;
+    transition: box-shadow var(--np-speed) var(--np-ease);
+}
+
+.np-choice input:checked + label {
+    border-color: var(--np-ink);
+    background-color: var(--np-mint-soft);
+}
+
+.np-choice input:checked + label::before {
+    background-color: var(--np-ink);
+    box-shadow: inset 0 0 0 2px var(--np-white);
+}
+
+.np-choice input:focus-visible + label {
+    outline: 3px solid var(--np-ink);
+    outline-offset: 3px;
+}
+
+/* Consent checkbox */
+.np-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.np-check input {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--np-ink);
+}
+
+/* Character counter under the textarea */
+.np-counter {
+    margin: 0;
+    color: var(--np-muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.np-counter.is-ok {
+    color: var(--np-mint-dark);
+}
+
+/* Inline errors: icon + text, invalid fields get a coral border */
+.np-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--np-coral-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.np-error:empty {
+    display: none;
+}
+
+.np-error svg {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+}
+
+.np-input[aria-invalid="true"] {
+    border-color: var(--np-coral-dark);
+    background-color: #FFF5F2;
+}
+
+.np-choice input[aria-invalid="true"] + label {
+    border-color: var(--np-coral-dark);
+    background-color: #FFF5F2;
+}
+
+.np-check input[aria-invalid="true"] {
+    outline: 2px solid var(--np-coral-dark);
+    outline-offset: 2px;
+}
+
+/* Error summary (aria-live) above the submit button */
+.np-form-status {
+    margin: 0;
+}
+
+.np-form-status:not(:empty) {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--np-coral-dark);
+    border-radius: var(--np-radius-s);
+    background-color: #FFF0EC;
+    color: var(--np-ink);
+    font-weight: 700;
+}
+
+.np-privacy {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--np-radius-s);
+    background-color: var(--np-mint-soft);
+    font-size: 0.9rem;
+}
+
+.np-privacy svg {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    color: var(--np-mint-dark);
+}
+
+.np-privacy p {
+    margin: 0;
+}
+
+/* Success panel shown after a valid (not sent) submission */
+.np-confirm {
+    padding: 1.75rem 1.5rem;
+    border: 2px solid var(--np-mint-dark);
+    border-radius: var(--np-radius-l);
+    background:
+        radial-gradient(circle at 100% 0%, rgba(142, 227, 200, 0.6), transparent 45%),
+        var(--np-white);
+    box-shadow: var(--np-shadow);
+}
+
+.np-confirm[hidden] {
+    display: none;
+}
+
+.np-confirm:focus {
+    outline: 3px solid var(--np-ink);
+    outline-offset: 4px;
+}
+
+.np-confirm__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50% 50% 50% 0;
+    background-color: var(--np-mint);
+    color: var(--np-ink);
+}
+
+.np-confirm__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.np-summary {
+    display: grid;
+    grid-template-columns: minmax(7rem, auto) 1fr;
+    gap: 0.4rem 1rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.np-summary dt {
+    color: var(--np-muted);
+    font-weight: 700;
+}
+
+.np-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Elements that only make sense when JavaScript is running */
+.np-js-only {
+    display: none;
+}
+
+.np-js .np-js-only {
+    display: block;
+}

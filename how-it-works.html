@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How it works | NearbyPro</title>
+    <meta name="description" content="How NearbyPro works for customers and providers, with FAQs. Sample content only.">
+    <meta name="theme-color" content="#222B33">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Two stylesheets only: mobile-first base, then breakpoints -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- ==================================================================
+         Hidden SVG sprite: icons reused below with <use href="#id">
+         All icons are decorative (aria-hidden) and drawn on a 24x24 grid.
+         ================================================================== -->
+    <svg class="np-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-electrical" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></g></symbol>
+        <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3H3z"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+        <symbol id="i-plumbing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></g></symbol>
+        <symbol id="i-cleaning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+        <symbol id="i-gardening" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8.5 4 3 4c0 5 3.5 8 9 8z"/><path d="M12 14.5c0-4 3-7 9-7 0 4.5-3.5 7-9 7z"/></g></symbol>
+        <symbol id="i-moving" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+        <symbol id="i-tutoring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></g></symbol>
+        <symbol id="i-painting" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v5h-9v3"/><rect x="10" y="14" width="4" height="7" rx="1"/></g></symbol>
+        <symbol id="i-barber" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20"/><path d="M8.1 15.9 20 4"/></g></symbol>
+        <symbol id="i-roofing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 3l10 9"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></g></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></g></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></g></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></g></symbol>
+        <symbol id="i-chev-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></g></symbol>
+        <symbol id="i-chev-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></symbol>
+    </svg>
+
+    <!-- Skip link: first focusable element on the page -->
+    <a class="np-skip" href="#main">Skip to main content</a>
+
+    <!-- ==================================================================
+         Site header: logo, name and main navigation (same on every page)
+         ================================================================== -->
+    <header class="np-header">
+        <div class="np-header__inner">
+            <a class="np-brand" href="index.html">
+                <!-- Logo: coral map pin holding a house, with a mint "found it" dot -->
+                <svg class="np-brand__logo" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                    <path d="M20 2C10.1 2 3 9.4 3 18.8 3 31 20 46 20 46s17-15 17-27.2C37 9.4 29.9 2 20 2z" fill="#FF6B57"/>
+                    <path d="M11.5 19.5 20 12.5l8.5 7V28h-17z" fill="#FFF8F1"/>
+                    <path d="M17.5 28v-5h5v5" fill="#222B33"/>
+                    <circle cx="31" cy="8" r="5" fill="#8EE3C8" stroke="#222B33" stroke-width="2"/>
+                </svg>
+                <span>Nearby<span class="np-brand__accent">Pro</span></span>
+            </a>
+
+            <!-- Hamburger: shown below 960px once JavaScript has loaded -->
+            <button class="np-menu-toggle" type="button" aria-expanded="false" aria-controls="np-nav">
+                <span class="np-menu-toggle__bars" aria-hidden="true"></span>
+                <span class="np-menu-toggle__text">Menu</span>
+            </button>
+
+            <nav class="np-nav" id="np-nav" aria-label="Main">
+                <ul class="np-nav__list">
+                    <li><a class="np-nav__link" href="index.html">Home</a></li>
+                    <li><a class="np-nav__link" href="how-it-works.html" aria-current="page">How it works</a></li>
+                    <li><a class="np-nav__link" href="reviews.html">Reviews</a></li>
+                    <li><a class="np-nav__link" href="gallery.html">Gallery</a></li>
+                    <li><a class="np-nav__link" href="contact.html">Contact</a></li>
+                    <li><a class="np-nav__link np-nav__link--cta" href="services.html">Find a Provider</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="np-main" tabindex="-1">
+
+        <!-- ==============================================================
+             Page intro
+             ============================================================== -->
+        <section class="np-page-hero" aria-labelledby="page-title">
+            <div class="np-wrap">
+                <p class="np-eyebrow">Simple, both ways</p>
+                <h1 id="page-title">How it works</h1>
+                <p class="np-page-hero__lead">NearbyPro connects people who need a hand with local pros who have the time. Here is what happens on each side.</p>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             Steps for customers and for providers
+             ============================================================== -->
+        <section class="np-section" aria-label="Steps for customers and providers">
+            <div class="np-wrap np-split">
+                <article class="np-split__col" aria-labelledby="customers-title">
+                    <h2 id="customers-title">For customers <span class="np-badge-pill np-badge-pill--coral">Free</span></h2>
+                    <ol class="np-steps">
+                        <li class="np-step">
+                            <h3 class="np-step__title">Search your area</h3>
+                            <p>Enter the service and your suburb or postcode, or tap one of the 10 category tiles.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Compare checked pros</h3>
+                            <p>Filter and sort by rating or price, read reviews and check the comparison table.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Send one request</h3>
+                            <p>Describe the job, pick a date and time window and say how urgent it is.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Get it done, then review</h3>
+                            <p>Agree the quote directly with the provider. Afterwards, leave an honest review.</p>
+                        </li>
+                    </ol>
+                    <p class="np-more"><a class="np-btn" href="services.html">Find a Provider</a></p>
+                </article>
+
+                <article class="np-split__col" aria-labelledby="providers-title">
+                    <h2 id="providers-title">For providers <span class="np-badge-pill">Grow locally</span></h2>
+                    <ol class="np-steps np-steps--mint">
+                        <li class="np-step">
+                            <h3 class="np-step__title">Create a profile</h3>
+                            <p>Add your services, suburbs you cover, a "from" price and a few photos of your work.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Get checked</h3>
+                            <p>Upload ID, licences and insurance. Most checks are finished within two working days.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Receive local requests</h3>
+                            <p>Requests that match your category and area arrive by email and text message.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Build your reputation</h3>
+                            <p>Every completed job can earn a verified review that helps the next customer choose you.</p>
+                        </li>
+                    </ol>
+                    <p class="np-more"><a class="np-arrow-link" href="#join-title">Join as a provider</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             Photos + video (10-second silent explainer with English captions)
+             ============================================================== -->
+        <section class="np-section np-section--sand" aria-labelledby="see-title">
+            <div class="np-wrap">
+                <header class="np-section__head">
+                    <p class="np-eyebrow">See it in action</p>
+                    <h2 id="see-title">From request to job done</h2>
+                </header>
+                <div class="np-how">
+                    <figure class="np-video">
+                        <video class="np-video__player" controls preload="metadata" playsinline width="1280" height="720"
+                               poster="assets/video/nearbypro-poster.webp" aria-describedby="video-caption">
+                            <source src="assets/video/nearbypro-intro.mp4" type="video/mp4">
+                            <track kind="captions" src="assets/video/captions-en.vtt" srclang="en" label="English">
+                            <p>Your browser cannot play this video. <a href="assets/video/nearbypro-intro.mp4">Download the video</a> instead.</p>
+                        </video>
+                        <figcaption id="video-caption"><span class="np-sample-tag">Sample video</span> How NearbyPro works in 10 seconds: search, compare, book. Silent, with English captions.</figcaption>
+                    </figure>
+                    <ul class="np-card-row np-card-row--2">
+                        <li>
+                            <figure class="np-how__figure">
+                                <img class="np-how__img" src="assets/optimized/thumb-06.webp" width="600" height="400" loading="lazy"
+                                     alt="Removalists loading a large wooden crate into the back of a moving truck on a city street">
+                                <figcaption>Moving day, booked in one request.</figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="np-how__figure">
+                                <img class="np-how__img" src="assets/optimized/thumb-02.webp" width="600" height="400" loading="lazy"
+                                     alt="Mechanic in dark overalls leaning into the open engine bay of a car in a bright workshop">
+                                <figcaption>Checked pros, clear "from" prices.</figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             FAQ using native <details>/<summary> (keyboard accessible)
+             ============================================================== -->
+        <section class="np-section" aria-labelledby="faq-title">
+            <div class="np-wrap">
+                <header class="np-section__head">
+                    <p class="np-eyebrow">Good questions</p>
+                    <h2 id="faq-title">Frequently asked questions</h2>
+                </header>
+                <div class="np-faq">
+                    <details>
+                        <summary>Does it cost anything to send a request?</summary>
+                        <p>No. Searching, comparing and sending requests is free for customers. You only pay the provider for the work you agree on.</p>
+                    </details>
+                    <details>
+                        <summary>How are providers checked?</summary>
+                        <p>We check identity, business registration, any trade licences, insurance and, where needed, a police check. See the full list on the <a href="services.html#checked-title">Find a Provider</a> page.</p>
+                    </details>
+                    <details>
+                        <summary>Can I see a price before I book?</summary>
+                        <p>Every listing shows a "from" price. The provider confirms a final quote once they know the details of your job.</p>
+                    </details>
+                    <details>
+                        <summary>What if nobody is listed in my suburb?</summary>
+                        <p>Send a request through the <a href="contact.html">contact form</a> and we will look for a provider who covers your area.</p>
+                    </details>
+                    <details>
+                        <summary>Is this a real service?</summary>
+                        <p>Not yet. NearbyPro is a demo website: all providers, reviews, prices and figures are fictional sample content and no form data is sent anywhere.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             "Join as a provider" prototype (design only, nothing submits)
+             ============================================================== -->
+        <section class="np-section np-section--sand" aria-labelledby="join-title">
+            <div class="np-wrap">
+                <article class="np-join">
+                    <div>
+                        <p class="np-eyebrow">For local businesses</p>
+                        <h2 id="join-title">Join as a provider</h2>
+                        <p><span class="np-sample-tag">Prototype: design only</span></p>
+                        <p>Reach homeowners, renters and families in the suburbs you already work in.</p>
+                        <ul class="np-join__perks">
+                            <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Requests matched to your category and area</li>
+                            <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg> A "Checked" badge once your documents are verified</li>
+                            <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Verified reviews from real bookings</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="np-join__plans">
+                            <li class="np-plan">
+                                <h3>Starter</h3>
+                                <p class="np-plan__price">$0 <small>per month (sample)</small></p>
+                                <p>Profile listing, 1 category, up to 5 requests a month.</p>
+                            </li>
+                            <li class="np-plan np-plan--featured">
+                                <h3>Pro</h3>
+                                <p class="np-plan__price">$29 <small>per month (sample)</small></p>
+                                <p>Up to 3 categories, unlimited requests, featured placement.</p>
+                            </li>
+                        </ul>
+                        <div class="np-join__cta">
+                            <button class="np-btn" type="button" aria-disabled="true" aria-describedby="join-note">Apply to join</button>
+                            <p class="np-join__note" id="join-note">Prototype only: sign-up is not available.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================================================================
+         Site footer (same on every page)
+         ================================================================== -->
+    <footer class="np-footer">
+        <div class="np-wrap">
+            <div class="np-footer__grid">
+                <section aria-labelledby="footer-about">
+                    <h2 class="np-sr" id="footer-about">About NearbyPro</h2>
+                    <a class="np-brand" href="index.html">
+                        <svg class="np-brand__logo" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                            <path d="M20 2C10.1 2 3 9.4 3 18.8 3 31 20 46 20 46s17-15 17-27.2C37 9.4 29.9 2 20 2z" fill="#FF6B57"/>
+                            <path d="M11.5 19.5 20 12.5l8.5 7V28h-17z" fill="#FFF8F1"/>
+                            <path d="M17.5 28v-5h5v5" fill="#222B33"/>
+                            <circle cx="31" cy="8" r="5" fill="#8EE3C8" stroke="#222B33" stroke-width="2"/>
+                        </svg>
+                        <span>Nearby<span class="np-brand__accent">Pro</span></span>
+                    </a>
+                    <p class="np-footer__tagline">Find trusted local help, fast.</p>
+                </section>
+
+                <nav aria-label="Footer">
+                    <h2 class="np-footer__title">Explore</h2>
+                    <ul class="np-footer__links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Find a Provider</a></li>
+                        <li><a href="how-it-works.html">How it works</a></li>
+                        <li><a href="reviews.html">Reviews &amp; tips</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <section aria-labelledby="footer-popular">
+                    <h2 class="np-footer__title" id="footer-popular">Popular services</h2>
+                    <ul class="np-footer__links">
+                        <li><a href="services.html?category=Plumbing">Plumbing</a></li>
+                        <li><a href="services.html?category=Electrical">Electrical</a></li>
+                        <li><a href="services.html?category=Cleaning">Cleaning</a></li>
+                        <li><a href="services.html?category=Gardening">Gardening</a></li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="footer-contact">
+                    <h2 class="np-footer__title" id="footer-contact">Contact</h2>
+                    <address>
+                        <p><a href="mailto:hello@nearbypro.example">hello@nearbypro.example</a></p>
+                        <p><a href="tel:+15550102468">+1 555 010 2468</a></p>
+                        <p>12 Lantern Lane, Maple Grove (sample address)</p>
+                    </address>
+                </section>
+            </div>
+
+            <div class="np-footer__base">
+                <p>&copy; <span id="np-year">2026</span> NearbyPro. A student demo project.</p>
+                <p>All providers, reviews, prices and figures are fictional sample content.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+/* ==========================================================================
+   NearbyPro — responsive.css
+   --------------------------------------------------------------------------
+   style.css holds the mobile layout (from 320px). This file layers on:
+     • Small phones  : max-width 379px  (tighten spacing)
+     • Tablet        : min-width 600px
+     • Desktop       : min-width 960px  (full horizontal navigation)
+     • Wide desktop  : min-width 1200px
+     • prefers-reduced-motion
+   ========================================================================== */
+
+/* Small phones ------------------------------------------------------------ */
+@media (max-width: 379px) {
+    :root {
+        --np-gutter: 1rem;
+    }
+
+    .np-cat-grid {
+        gap: 0.6rem;
+    }
+
+    .np-cat-tile {
+        padding: 0.85rem;
+    }
+
+    /* Floating pin cards would cover too much of the photo */
+    .np-pin-card--b {
+        display: none;
+    }
+}
+
+/* Tablet ------------------------------------------------------------------ */
+@media (min-width: 600px) {
+    .np-section {
+        padding: 4.5rem 0;
+    }
+
+    .np-search {
+        padding: 1.5rem;
+    }
+
+    .np-search__fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .np-search__submit {
+        grid-column: 1 / -1;
+    }
+
+    /* 10 tiles: keep 2 columns (5 even rows) until 5 columns fit */
+    .np-cat-grid {
+        gap: 1rem;
+    }
+
+    /* Stop the hero photo dominating the single-column tablet layout */
+    .np-hero__figure {
+        max-width: 32rem;
+        margin: 0 auto;
+    }
+
+    .np-card-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .np-trust__list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .np-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .np-pin-card--a {
+        left: -1rem;
+    }
+
+    .np-pin-card--b {
+        right: -1rem;
+    }
+}
+
+/* Large tablet: 5 x 2 category and gallery grids ---------------------------------------- */
+@media (min-width: 760px) {
+    /* 10 tiles / 10 photos: 5 x 2 keeps both grids free of orphans */
+    .np-cat-grid,
+    .np-gallery {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* Desktop ----------------------------------------------------------------- */
+@media (min-width: 960px) {
+    /* Navigation becomes a horizontal bar; hamburger hidden */
+    .np-js .np-menu-toggle {
+        display: none;
+    }
+
+    .np-nav,
+    .np-js .np-nav {
+        display: block;
+        flex-basis: auto;
+    }
+
+    .np-nav__list {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0;
+    }
+
+    .np-nav__link {
+        padding: 0.55rem 0.8rem;
+    }
+
+    .np-nav__link[aria-current="page"] {
+        box-shadow: inset 0 -3px 0 var(--np-mint-dark);
+    }
+
+    .np-nav__link--cta {
+        margin: 0 0 0 0.5rem;
+        padding: 0.6rem 1.15rem;
+        border-radius: 999px;
+    }
+
+    .np-nav__link--cta[aria-current="page"] {
+        box-shadow: none;
+    }
+
+    /* Hero: copy and search left, pinned photo right */
+    .np-hero {
+        padding: 4.5rem 0 5rem;
+    }
+
+    .np-hero__grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 3.5rem;
+    }
+
+    .np-search__fields {
+        grid-template-columns: 1.2fr 1fr auto;
+        align-items: end;
+    }
+
+    .np-search__submit {
+        grid-column: auto;
+        width: auto;
+    }
+
+    .np-hero__figure {
+        max-width: none;
+    }
+
+    .np-card-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .np-how {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .np-footer__grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    }
+}
+
+/* Wide desktop ------------------------------------------------------------ */
+@media (min-width: 1200px) {
+    :root {
+        --np-gutter: 2rem;
+    }
+
+    .np-cat-tile {
+        padding: 1.25rem;
+    }
+}
+
+/* Stage 2 components ------------------------------------------------------ */
+@media (min-width: 600px) {
+    .np-page-hero {
+        padding: 3.5rem 0 2.75rem;
+    }
+
+    .np-filters {
+        grid-template-columns: 1fr 1fr;
+        padding: 1.5rem;
+    }
+
+    .np-filters__title {
+        grid-column: 1 / -1;
+    }
+
+    .np-checklist {
+        column-count: 2;
+    }
+
+    .np-review-grid,
+    .np-tips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .np-gallery {
+        gap: 1.25rem;
+    }
+
+    .np-join {
+        padding: 2.5rem;
+    }
+
+    .np-join__plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .np-form,
+    .np-info {
+        padding: 2rem;
+    }
+
+    .np-form__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Wide fields span both form columns */
+    .np-form__wide {
+        grid-column: 1 / -1;
+    }
+
+    .np-lightbox {
+        padding: 2rem;
+    }
+
+    .np-lightbox__prev { left: 1.25rem; }
+    .np-lightbox__next { right: 1.25rem; }
+}
+
+@media (min-width: 960px) {
+    .np-filters {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        align-items: end;
+    }
+
+    .np-card-row--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .np-card-row--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .np-checklist {
+        column-count: 3;
+    }
+
+    .np-split {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+    }
+
+    .np-review-grid,
+    .np-tips {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+
+    .np-join {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 3rem;
+    }
+
+    .np-contact-grid {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 2.5rem;
+    }
+
+    .np-info {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+/* Reduced motion: switch off animation, transforms on hover and smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .np-btn:hover,
+    .np-cat-tile:hover,
+    .np-tip:hover,
+    .np-plan:hover,
+    .np-social a:hover,
+    .np-lightbox__btn:hover,
+    .np-thumb__btn:hover .np-thumb__img,
+    .np-thumb__btn:focus-visible .np-thumb__img,
+    .np-lightbox__dialog,
+    .np-lightbox.is-open .np-lightbox__dialog,
+    .np-provider:hover,
+    .np-brand:hover .np-brand__logo {
+        transform: none;
+    }
+}

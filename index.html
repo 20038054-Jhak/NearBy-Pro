@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NearbyPro | Find trusted local help, fast</title>
+    <meta name="description" content="NearbyPro is a local service finder for homeowners, renters and busy families. Search 10 everyday services and contact trusted local providers. Sample content only.">
+    <meta name="theme-color" content="#222B33">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Two stylesheets only: mobile-first base, then breakpoints -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preload" as="image" href="assets/optimized/gallery-04.webp" type="image/webp">
+</head>
+<body>
+    <!-- ==================================================================
+         Hidden SVG sprite: icons reused below with <use href="#id">
+         All icons are decorative (aria-hidden) and drawn on a 24x24 grid.
+         ================================================================== -->
+    <svg class="np-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-electrical" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></g></symbol>
+        <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3H3z"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+        <symbol id="i-plumbing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></g></symbol>
+        <symbol id="i-cleaning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+        <symbol id="i-gardening" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8.5 4 3 4c0 5 3.5 8 9 8z"/><path d="M12 14.5c0-4 3-7 9-7 0 4.5-3.5 7-9 7z"/></g></symbol>
+        <symbol id="i-moving" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+        <symbol id="i-tutoring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></g></symbol>
+        <symbol id="i-painting" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v5h-9v3"/><rect x="10" y="14" width="4" height="7" rx="1"/></g></symbol>
+        <symbol id="i-barber" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20"/><path d="M8.1 15.9 20 4"/></g></symbol>
+        <symbol id="i-roofing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 3l10 9"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></g></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></g></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></g></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></g></symbol>
+        <symbol id="i-chev-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></g></symbol>
+        <symbol id="i-chev-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></symbol>
+    </svg>
+
+    <!-- Skip link: first focusable element on the page -->
+    <a class="np-skip" href="#main">Skip to main content</a>
+
+    <!-- ==================================================================
+         Site header: logo, name and main navigation (same on every page)
+         ================================================================== -->
+    <header class="np-header">
+        <div class="np-header__inner">
+            <a class="np-brand" href="index.html">
+                <!-- Logo: coral map pin holding a house, with a mint "found it" dot -->
+                <svg class="np-brand__logo" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                    <path d="M20 2C10.1 2 3 9.4 3 18.8 3 31 20 46 20 46s17-15 17-27.2C37 9.4 29.9 2 20 2z" fill="#FF6B57"/>
+                    <path d="M11.5 19.5 20 12.5l8.5 7V28h-17z" fill="#FFF8F1"/>
+                    <path d="M17.5 28v-5h5v5" fill="#222B33"/>
+                    <circle cx="31" cy="8" r="5" fill="#8EE3C8" stroke="#222B33" stroke-width="2"/>
+                </svg>
+                <span>Nearby<span class="np-brand__accent">Pro</span></span>
+            </a>
+
+            <!-- Hamburger: shown below 960px once JavaScript has loaded -->
+            <button class="np-menu-toggle" type="button" aria-expanded="false" aria-controls="np-nav">
+                <span class="np-menu-toggle__bars" aria-hidden="true"></span>
+                <span class="np-menu-toggle__text">Menu</span>
+            </button>
+
+            <nav class="np-nav" id="np-nav" aria-label="Main">
+                <ul class="np-nav__list">
+                    <li><a class="np-nav__link" href="index.html" aria-current="page">Home</a></li>
+                    <li><a class="np-nav__link" href="how-it-works.html">How it works</a></li>
+                    <li><a class="np-nav__link" href="reviews.html">Reviews</a></li>
+                    <li><a class="np-nav__link" href="gallery.html">Gallery</a></li>
+                    <li><a class="np-nav__link" href="contact.html">Contact</a></li>
+                    <li><a class="np-nav__link np-nav__link--cta" href="services.html">Find a Provider</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="np-main" tabindex="-1">
+
+        <!-- ==============================================================
+             Hero: title, tagline, 38-word intro and search box
+             The form uses GET, so services.html receives ?q=...&suburb=...
+             (works even with JavaScript switched off).
+             ============================================================== -->
+        <section class="np-hero" aria-labelledby="hero-title">
+            <div class="np-wrap np-hero__grid">
+                <div class="np-hero__copy">
+                    <p class="np-eyebrow">Local service finder</p>
+                    <h1 class="np-hero__title" id="hero-title">NearbyPro</h1>
+                    <p class="np-hero__tagline">Find trusted local help, fast.</p>
+                    <p class="np-hero__intro">NearbyPro helps homeowners, renters and busy families find trusted local help, fast. Search ten everyday services, compare checked providers side by side, read honest reviews and send a free request in minutes, all from one simple, friendly directory.</p>
+
+                    <form class="np-search" action="services.html" method="get" role="search" aria-labelledby="search-title">
+                        <p class="np-search__legend" id="search-title">What do you need done?</p>
+                        <div class="np-search__fields">
+                            <div class="np-field">
+                                <label class="np-field__label" for="search-q">Service</label>
+                                <div class="np-field__control">
+                                    <svg class="np-field__icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                                    <input class="np-input" id="search-q" name="q" type="search" list="search-categories" placeholder="e.g. Plumbing" autocomplete="off">
+                                    <datalist id="search-categories">
+                                        <option value="Electrical"></option>
+                                        <option value="Auto Repair"></option>
+                                        <option value="Plumbing"></option>
+                                        <option value="Cleaning"></option>
+                                        <option value="Gardening"></option>
+                                        <option value="Moving"></option>
+                                        <option value="Tutoring"></option>
+                                        <option value="Painting"></option>
+                                        <option value="Barber"></option>
+                                        <option value="Roofing"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="np-field">
+                                <label class="np-field__label" for="search-suburb">Suburb or postcode</label>
+                                <div class="np-field__control">
+                                    <svg class="np-field__icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                                    <input class="np-input" id="search-suburb" name="suburb" type="text" placeholder="e.g. Oakvale" autocomplete="address-level2">
+                                </div>
+                            </div>
+                            <button class="np-btn np-search__submit" type="submit">
+                                <svg class="np-btn__icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                                Search
+                            </button>
+                        </div>
+                        <p class="np-search__hint">Popular right now:</p>
+                        <ul class="np-chips">
+                            <li><a class="np-chip" href="services.html?category=Plumbing">Plumbing</a></li>
+                            <li><a class="np-chip" href="services.html?category=Cleaning">Cleaning</a></li>
+                            <li><a class="np-chip" href="services.html?category=Electrical">Electrical</a></li>
+                        </ul>
+                    </form>
+                </div>
+
+                <!-- Hero photo: NOT lazy-loaded, because it is above the fold -->
+                <figure class="np-hero__figure">
+                    <div class="np-hero__frame">
+                        <img class="np-hero__img"
+                             src="assets/optimized/gallery-04.webp"
+                             srcset="assets/optimized/thumb-04.webp 600w, assets/optimized/gallery-04.webp 1600w"
+                             sizes="(min-width: 960px) 40vw, 100vw"
+                             width="1600" height="900"
+                             fetchpriority="high"
+                             alt="Cleaner in yellow gloves mopping the floor of a bright, tidy bedroom">
+                    </div>
+                    <p class="np-pin-card np-pin-card--a" aria-hidden="true">
+                        <span class="np-pin-card__dot"><svg><use href="#i-cleaning"/></svg></span>
+                        <span><strong>Tidy Nest Cleaning</strong> 4.9 stars &middot; 1.2 km</span>
+                    </p>
+                    <p class="np-pin-card np-pin-card--b" aria-hidden="true">
+                        <span class="np-pin-card__dot"><svg><use href="#i-plumbing"/></svg></span>
+                        <span><strong>Clear Flow Plumbing</strong> Replies in ~15 min</span>
+                    </p>
+                    <figcaption class="np-hero__caption">
+                        <span class="np-sample-tag">Sample</span> Provider names, ratings and distances are fictional.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             10 category tiles: each links to a pre-filtered directory
+             ============================================================== -->
+        <section class="np-section" aria-labelledby="cat-title">
+            <div class="np-wrap">
+                <header class="np-section__head">
+                    <p class="np-eyebrow">Browse by service</p>
+                    <h2 id="cat-title">What can we help with?</h2>
+                    <p class="np-section__lead">Pick a category to jump straight to matching providers near you.</p>
+                </header>
+
+                <ul class="np-cat-grid">
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Electrical">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-electrical"/></svg></span>
+                            <span class="np-cat-tile__name">Electrical</span>
+                            <span class="np-cat-tile__meta">Lights, power points, safety checks</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Auto%20Repair">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-auto"/></svg></span>
+                            <span class="np-cat-tile__name">Auto Repair</span>
+                            <span class="np-cat-tile__meta">Servicing, brakes, diagnostics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Plumbing">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-plumbing"/></svg></span>
+                            <span class="np-cat-tile__name">Plumbing</span>
+                            <span class="np-cat-tile__meta">Leaks, taps, blocked drains</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Cleaning">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-cleaning"/></svg></span>
+                            <span class="np-cat-tile__name">Cleaning</span>
+                            <span class="np-cat-tile__meta">Regular, deep and end-of-lease</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Gardening">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-gardening"/></svg></span>
+                            <span class="np-cat-tile__name">Gardening</span>
+                            <span class="np-cat-tile__meta">Mowing, pruning, tidy-ups</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Moving">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-moving"/></svg></span>
+                            <span class="np-cat-tile__name">Moving</span>
+                            <span class="np-cat-tile__meta">Removals, packing, single items</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Tutoring">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-tutoring"/></svg></span>
+                            <span class="np-cat-tile__name">Tutoring</span>
+                            <span class="np-cat-tile__meta">Maths, English, exam prep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Painting">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-painting"/></svg></span>
+                            <span class="np-cat-tile__name">Painting</span>
+                            <span class="np-cat-tile__meta">Rooms, fences, touch-ups</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Barber">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-barber"/></svg></span>
+                            <span class="np-cat-tile__name">Barber</span>
+                            <span class="np-cat-tile__meta">Cuts, fades, beard trims</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="np-cat-tile" href="services.html?category=Roofing">
+                            <span class="np-cat-tile__pin"><svg class="np-cat-tile__icon" aria-hidden="true" focusable="false"><use href="#i-roofing"/></svg></span>
+                            <span class="np-cat-tile__name">Roofing</span>
+                            <span class="np-cat-tile__meta">Repairs, gutters, re-roofs</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             Featured providers (sample data; same providers appear in
+             the services.html directory)
+             ============================================================== -->
+        <section class="np-section np-section--sand" aria-labelledby="featured-title">
+            <div class="np-wrap">
+                <header class="np-section__head">
+                    <p class="np-eyebrow">Featured this week</p>
+                    <h2 id="featured-title">Featured providers</h2>
+                    <p class="np-section__lead">Highly rated pros near you. <span class="np-sample-tag">Sample</span> These businesses are fictional.</p>
+                </header>
+
+                <ul class="np-card-row">
+                    <li>
+                        <article class="np-provider">
+                            <figure class="np-provider__media">
+                                <img class="np-provider__img" src="assets/optimized/thumb-01.webp" width="600" height="400" loading="lazy"
+                                     alt="Electrician in a hi-vis shirt using a screwdriver on the breakers inside an outdoor electrical panel">
+                                <figcaption class="np-provider__cat">Electrical</figcaption>
+                            </figure>
+                            <div class="np-provider__body">
+                                <h3 class="np-provider__name">Brightwire Electrical</h3>
+                                <p class="np-provider__suburb"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Hillcrest</p>
+                                <p class="np-provider__desc">Licensed electricians for switchboards, lighting and safety checks.</p>
+                                <div class="np-provider__foot">
+                                    <p class="np-rating">
+                                        <span class="np-rating__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                        <span aria-hidden="true">4.9</span>
+                                        <span class="np-sr">Rated 4.9 out of 5</span>
+                                        <span class="np-rating__count">(128 reviews)</span>
+                                    </p>
+                                    <p class="np-price">From <strong>$85</strong>/hr</p>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="np-provider">
+                            <figure class="np-provider__media">
+                                <img class="np-provider__img" src="assets/optimized/thumb-03.webp" width="600" height="400" loading="lazy"
+                                     alt="Plumber's hand tightening white drain pipes under a kitchen sink">
+                                <figcaption class="np-provider__cat">Plumbing</figcaption>
+                            </figure>
+                            <div class="np-provider__body">
+                                <h3 class="np-provider__name">Clear Flow Plumbing</h3>
+                                <p class="np-provider__suburb"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Riverside</p>
+                                <p class="np-provider__desc">Leaks, blocked drains and hot water, with same-day call-outs.</p>
+                                <div class="np-provider__foot">
+                                    <p class="np-rating">
+                                        <span class="np-rating__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                        <span aria-hidden="true">4.8</span>
+                                        <span class="np-sr">Rated 4.8 out of 5</span>
+                                        <span class="np-rating__count">(96 reviews)</span>
+                                    </p>
+                                    <p class="np-price">From <strong>$90</strong>/visit</p>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="np-provider">
+                            <figure class="np-provider__media">
+                                <img class="np-provider__img" src="assets/optimized/thumb-05.webp" width="600" height="400" loading="lazy"
+                                     alt="Gardener in work gloves pruning a green conifer shrub with secateurs">
+                                <figcaption class="np-provider__cat">Gardening</figcaption>
+                            </figure>
+                            <div class="np-provider__body">
+                                <h3 class="np-provider__name">Fernleaf Gardens</h3>
+                                <p class="np-provider__suburb"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Oakvale</p>
+                                <p class="np-provider__desc">Pruning, hedging and seasonal garden tidy-ups.</p>
+                                <div class="np-provider__foot">
+                                    <p class="np-rating">
+                                        <span class="np-rating__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                        <span aria-hidden="true">4.8</span>
+                                        <span class="np-sr">Rated 4.8 out of 5</span>
+                                        <span class="np-rating__count">(74 reviews)</span>
+                                    </p>
+                                    <p class="np-price">From <strong>$55</strong>/hr</p>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="np-provider">
+                            <figure class="np-provider__media">
+                                <img class="np-provider__img" src="assets/optimized/thumb-08.webp" width="600" height="400" loading="lazy"
+                                     alt="Barber trimming a reclining client's grey beard with scissors">
+                                <figcaption class="np-provider__cat">Barber</figcaption>
+                            </figure>
+                            <div class="np-provider__body">
+                                <h3 class="np-provider__name">Sharp &amp; Co Barbers</h3>
+                                <p class="np-provider__suburb"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Maple Grove</p>
+                                <p class="np-provider__desc">Classic cuts, skin fades and hot-towel beard trims.</p>
+                                <div class="np-provider__foot">
+                                    <p class="np-rating">
+                                        <span class="np-rating__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                        <span aria-hidden="true">4.9</span>
+                                        <span class="np-sr">Rated 4.9 out of 5</span>
+                                        <span class="np-rating__count">(211 reviews)</span>
+                                    </p>
+                                    <p class="np-price">From <strong>$35</strong>/cut</p>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+                <p class="np-more"><a class="np-arrow-link" href="services.html">See all 15 sample providers</a></p>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             How it works: 3 numbered steps (numbers come from a CSS counter)
+             ============================================================== -->
+        <section class="np-section" aria-labelledby="how-title">
+            <div class="np-wrap np-how">
+                <div>
+                    <header class="np-section__head">
+                        <p class="np-eyebrow">Simple as 1, 2, 3</p>
+                        <h2 id="how-title">How it works</h2>
+                    </header>
+                    <ol class="np-steps">
+                        <li class="np-step">
+                            <h3 class="np-step__title">Search</h3>
+                            <p>Tell us the service you need and your suburb. We show nearby providers straight away.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Compare</h3>
+                            <p>Check ratings, starting prices and reviews side by side, then pick the pro that suits you.</p>
+                        </li>
+                        <li class="np-step">
+                            <h3 class="np-step__title">Book</h3>
+                            <p>Send a free request with your preferred date and time. The provider gets back to you.</p>
+                        </li>
+                    </ol>
+                    <p class="np-more"><a class="np-arrow-link" href="how-it-works.html">More about how NearbyPro works</a></p>
+                </div>
+                <figure class="np-how__figure">
+                    <img class="np-how__img" src="assets/optimized/thumb-07.webp" width="600" height="400" loading="lazy"
+                         alt="Father and young son smiling while doing homework together at a table with a laptop">
+                    <figcaption>Less time chasing quotes, more time for family.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             Trust strip: clearly labelled sample figures
+             ============================================================== -->
+        <section class="np-trust" aria-labelledby="trust-title">
+            <div class="np-wrap">
+                <div class="np-trust__head">
+                    <h2 id="trust-title">Why people choose NearbyPro</h2>
+                    <span class="np-sample-tag">Sample figures</span>
+                </div>
+                <dl class="np-trust__list">
+                    <div class="np-trust__item">
+                        <dt>average provider rating</dt>
+                        <dd>4.8/5</dd>
+                    </div>
+                    <div class="np-trust__item">
+                        <dt>local providers listed</dt>
+                        <dd>1,200+</dd>
+                    </div>
+                    <div class="np-trust__item">
+                        <dt>average first reply</dt>
+                        <dd>15 min</dd>
+                    </div>
+                    <div class="np-trust__item">
+                        <dt>everyday service categories</dt>
+                        <dd>10</dd>
+                    </div>
+                </dl>
+                <p class="np-trust__note">All numbers above are invented for this demo site. <a href="how-it-works.html">See what every provider is checked for</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================================================================
+         Site footer (same on every page)
+         ================================================================== -->
+    <footer class="np-footer">
+        <div class="np-wrap">
+            <div class="np-footer__grid">
+                <section aria-labelledby="footer-about">
+                    <h2 class="np-sr" id="footer-about">About NearbyPro</h2>
+                    <a class="np-brand" href="index.html">
+                        <svg class="np-brand__logo" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                            <path d="M20 2C10.1 2 3 9.4 3 18.8 3 31 20 46 20 46s17-15 17-27.2C37 9.4 29.9 2 20 2z" fill="#FF6B57"/>
+                            <path d="M11.5 19.5 20 12.5l8.5 7V28h-17z" fill="#FFF8F1"/>
+                            <path d="M17.5 28v-5h5v5" fill="#222B33"/>
+                            <circle cx="31" cy="8" r="5" fill="#8EE3C8" stroke="#222B33" stroke-width="2"/>
+                        </svg>
+                        <span>Nearby<span class="np-brand__accent">Pro</span></span>
+                    </a>
+                    <p class="np-footer__tagline">Find trusted local help, fast.</p>
+                </section>
+
+                <nav aria-label="Footer">
+                    <h2 class="np-footer__title">Explore</h2>
+                    <ul class="np-footer__links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Find a Provider</a></li>
+                        <li><a href="how-it-works.html">How it works</a></li>
+                        <li><a href="reviews.html">Reviews &amp; tips</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <section aria-labelledby="footer-popular">
+                    <h2 class="np-footer__title" id="footer-popular">Popular services</h2>
+                    <ul class="np-footer__links">
+                        <li><a href="services.html?category=Plumbing">Plumbing</a></li>
+                        <li><a href="services.html?category=Electrical">Electrical</a></li>
+                        <li><a href="services.html?category=Cleaning">Cleaning</a></li>
+                        <li><a href="services.html?category=Gardening">Gardening</a></li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="footer-contact">
+                    <h2 class="np-footer__title" id="footer-contact">Contact</h2>
+                    <address>
+                        <p><a href="mailto:hello@nearbypro.example">hello@nearbypro.example</a></p>
+                        <p><a href="tel:+15550102468">+1 555 010 2468</a></p>
+                        <p>12 Lantern Lane, Maple Grove (sample address)</p>
+                    </address>
+                </section>
+            </div>
+
+            <div class="np-footer__base">
+                <p>&copy; <span id="np-year">2026</span> NearbyPro. A student demo project.</p>
+                <p>All providers, reviews, prices and figures are fictional sample content.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
